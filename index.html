@@ -1,106 +1,661 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Master the Market – Beginner's Guide</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
-
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADE WITH MUNAAF // Precision Market Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Master the Market – Beginner's Guide">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop">
-
-  <!-- Minimal CSS (inline for speed) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00f0ff;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
+    * {
+      box-sizing: border-box;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #060913;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      /* Subtle square grid background matching screenshot */
+      background-image: 
+        linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+      background-size: 38px 38px;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
     }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
+
+    /* Top Ticker Marquee */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background-color: #070b14;
+      border-bottom: 1px solid #131c2e;
+      white-space: nowrap;
+      position: relative;
+      z-index: 20;
     }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      animation: ticker-scroll 34s linear infinite;
     }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
     }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
+
+    @keyframes ticker-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Main Terminal Card */
+    .terminal-card {
+      background-color: #0b101d;
+      border: 1px solid #1b2436;
+      border-bottom-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 158, 11, 0.04);
+      position: relative;
+    }
+
+    /* Subtle gold edge accent on lower portion of card matching second screenshot */
+    .terminal-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 16px;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 58%, rgba(245, 158, 11, 0.32) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+    }
+
+    /* App Logo Box */
+    .logo-box {
+      width: 76px;
+      height: 76px;
+      background: radial-gradient(circle at center, #121829 0%, #090d18 100%);
+      border: 1.5px solid #f59e0b;
+      border-radius: 18px;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.16), inset 0 0 12px rgba(245, 158, 11, 0.08);
+    }
+
+    /* Primary CTA Button */
+    .cta-telegram {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.38), 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .cta-telegram:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 34px rgba(245, 158, 11, 0.55), 0 6px 18px rgba(0, 0, 0, 0.5);
+      filter: brightness(1.03);
+    }
+
+    .cta-telegram:active {
+      transform: translateY(1px);
+    }
+
+    /* Feature Cards */
+    .feature-row-card {
+      background-color: #0e1423;
+      border: 1px solid #1a2336;
+      border-radius: 14px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .feature-row-card:hover {
+      background-color: #11182a;
+      border-color: #293652;
+      transform: translateX(2px);
+    }
+
+    /* Pulsing live dot */
+    @keyframes pulse-red {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    .live-dot-red {
+      animation: pulse-red 1.8s infinite ease-in-out;
+    }
+
+    /* Subtle candlestick breathing animation */
+    @keyframes candle-float {
+      0%, 100% {
+        transform: scaleY(1);
+      }
+      50% {
+        transform: scaleY(1.04);
+      }
+    }
+
+    .candle-bar {
+      transform-origin: bottom;
+      animation: candle-float 3.2s infinite ease-in-out;
+    }
   </style>
 </head>
-<body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Master the Market – Beginner's Guide</h1>
-    <p class="sub">Master the basics with beginner-friendly lessons</p>
+<body class="flex flex-col min-h-screen">
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+  <!-- TOP LIVE STOCK TICKER BAR -->
+  <div class="ticker-wrap py-2.5 select-none">
+    <div class="ticker-track font-mono-tech text-[11.5px] tracking-wide">
+      <!-- Set 1 -->
+      <div class="flex items-center space-x-8 px-4">
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">TCS</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">4,150.00</span>
+            <span class="text-[#10b981] text-[10.5px]">+0.80%</span>
+          </div>
+        </div>
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">INFY</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#ef4444] font-semibold">1,880.20</span>
+            <span class="text-[#ef4444] text-[10.5px]">-0.65%</span>
+          </div>
+        </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp77.html" rel="nofollow">Start Learning</a>
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">TATAMOTORS</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">985.40</span>
+            <span class="text-[#10b981] text-[10.5px]">+3.12%</span>
+          </div>
+        </div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+        <div class="flex items-center space-x-2">
+          <span class="flex items-center gap-1.5 text-white font-semibold">
+            <svg class="w-3.5 h-3.5 text-[#f59e0b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+            NIFTY
+          </span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">22,510.40</span>
+            <span class="text-[#10b981] text-[10.5px]">+1.35%</span>
+          </div>
+        </div>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">BANKNIFTY</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">48,920.15</span>
+            <span class="text-[#10b981] text-[10.5px]">+1.10%</span>
+          </div>
+        </div>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">SENSEX</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">74,120.80</span>
+            <span class="text-[#10b981] text-[10.5px]">+0.95%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">RELIANCE</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#ef4444] font-semibold">2,912.00</span>
+            <span class="text-[#ef4444] text-[10.5px]">-0.42%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <div class="flex flex-col leading-tight text-white font-semibold">
+            <span>HDFC</span>
+            <span>BANK</span>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">1,695.50</span>
+            <span class="text-[#10b981] text-[10.5px]">+2.30%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Set 2 (Duplicate for seamless infinite loop) -->
+      <div class="flex items-center space-x-8 px-4" aria-hidden="true">
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">TCS</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">4,150.00</span>
+            <span class="text-[#10b981] text-[10.5px]">+0.80%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">INFY</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#ef4444] font-semibold">1,880.20</span>
+            <span class="text-[#ef4444] text-[10.5px]">-0.65%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">TATAMOTORS</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">985.40</span>
+            <span class="text-[#10b981] text-[10.5px]">+3.12%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="flex items-center gap-1.5 text-white font-semibold">
+            <svg class="w-3.5 h-3.5 text-[#f59e0b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+            NIFTY
+          </span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">22,510.40</span>
+            <span class="text-[#10b981] text-[10.5px]">+1.35%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">BANKNIFTY</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">48,920.15</span>
+            <span class="text-[#10b981] text-[10.5px]">+1.10%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">SENSEX</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">74,120.80</span>
+            <span class="text-[#10b981] text-[10.5px]">+0.95%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <span class="text-white font-semibold">RELIANCE</span>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#ef4444] font-semibold">2,912.00</span>
+            <span class="text-[#ef4444] text-[10.5px]">-0.42%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <div class="flex flex-col leading-tight text-white font-semibold">
+            <span>HDFC</span>
+            <span>BANK</span>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[#10b981] font-semibold">1,695.50</span>
+            <span class="text-[#10b981] text-[10.5px]">+2.30%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CENTERED TERMINAL CONTAINER -->
+  <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-10">
+    <div class="terminal-card w-full max-w-[465px] rounded-[16px] overflow-hidden">
+
+      <!-- 1. TERMINAL WINDOW HEADER -->
+      <div class="bg-[#070b14] border-b border-[#161e31] px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <span class="w-3 h-3 rounded-full bg-[#132a24] border border-[#1d4238] inline-block"></span>
+          <span class="font-mono-tech text-[11.5px] font-semibold tracking-wider text-[#cbd5e1]">
+            TWM_TERMINAL // v3.8
+          </span>
+        </div>
+        <div class="flex items-center space-x-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#eab308]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>
+        </div>
+      </div>
+
+      <!-- 2. HERO BRANDING & PRIMARY CTA SECTION -->
+      <div class="px-5 sm:px-6 pt-7 pb-6 text-center">
+
+        <!-- App Logo Image with PRO badge (Replace src="YOUR_IMAGE_URL_HERE" with your image URL) -->
+        <div class="relative inline-flex items-center justify-center mb-5">
+          <div class="logo-box overflow-hidden flex items-center justify-center">
+            <img
+              src="munaaf image.png"
+              alt="Trade With Munaaf Logo"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/152x152/090d18/fbbf24?text=TWM';"
+            />
+          </div>
+          <!-- PRO Badge -->
+          <span class="absolute -bottom-1.5 -right-2 bg-[#10b981] text-[#04130d] font-mono-tech text-[9.5px] font-extrabold px-2 py-0.5 rounded-[5px] flex items-center gap-0.5 shadow-md tracking-tight z-10">
+            <svg class="w-2.5 h-2.5 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            PRO
+          </span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-[24px] sm:text-[26px] font-extrabold tracking-tight text-white uppercase leading-tight">
+          TRADE WITH MUNAAF
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="font-mono-tech text-[10.5px] sm:text-[11px] font-semibold tracking-[0.18em] text-[#eab308] uppercase mt-1.5">
+          PRECISION MARKET INTELLIGENCE
+        </p>
+
+        <!-- Three Feature Badges Row -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
+          <!-- VIP STRATEGY -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold tracking-wide bg-[#1d1912] border border-[#4a3714] text-[#fbbf24]">
+            <svg class="w-3 h-3 text-[#fbbf24]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+            </svg>
+            VIP STRATEGY
+          </span>
+
+          <!-- LIVE SIGNALS -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold tracking-wide bg-[#251218] border border-[#591c28] text-[#f87171]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ef4444] live-dot-red"></span>
+            LIVE SIGNALS
+          </span>
+
+          <!-- 100K+ MEMBERS -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold tracking-wide bg-[#0c1f29] border border-[#164359] text-[#38bdf8]">
+            <svg class="w-3 h-3 text-[#38bdf8]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+            100K+ MEMBERS
+          </span>
+        </div>
+
+        <!-- Primary Telegram CTA Button -->
+        <div class="mt-6">
+          <a href="https://t.me/+HbDOLfVncM5mY2Jl" target="_blank" rel="noopener noreferrer"
+             class="cta-telegram w-full py-3.5 px-5 rounded-[12px] flex items-center justify-center gap-2.5 text-[#090d16] font-extrabold text-[13px] sm:text-[13.5px] tracking-wide uppercase cursor-pointer">
+            <!-- Black circle with Telegram paper plane -->
+            <span class="w-5 h-5 rounded-full bg-[#090d16] flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-[#fbbf24] -ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </span>
+            <span>JOIN FREE TELEGRAM CHANNEL</span>
+            <svg class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. STATS METRICS ROW -->
+      <div class="border-t border-b border-[#161e31] grid grid-cols-3 divide-x divide-[#161e31] py-4 bg-[#090e1a]/60">
+        <div class="text-center px-2">
+          <div class="font-mono-tech text-[17px] sm:text-[18px] font-bold text-[#fbbf24]">98.2%</div>
+          <div class="font-mono-tech text-[9.5px] font-semibold tracking-widest text-[#64748b] uppercase mt-0.5">ACCURACY</div>
+        </div>
+        <div class="text-center px-2">
+          <div class="font-mono-tech text-[17px] sm:text-[18px] font-bold text-white">100K+</div>
+          <div class="font-mono-tech text-[9.5px] font-semibold tracking-widest text-[#64748b] uppercase mt-0.5">TRADERS</div>
+        </div>
+        <div class="text-center px-2">
+          <div class="font-mono-tech text-[17px] sm:text-[18px] font-bold text-[#10b981]">24/7</div>
+          <div class="font-mono-tech text-[9.5px] font-semibold tracking-widest text-[#64748b] uppercase mt-0.5">ANALYSIS</div>
+        </div>
+      </div>
+
+      <!-- 4. LIVE PATTERN ANALYSIS CHART SECTION -->
+      <div class="px-5 sm:px-6 pt-5 pb-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+            <span class="font-mono-tech text-[10px] font-semibold tracking-wider text-[#94a3b8] uppercase">
+              LIVE PATTERN ANALYSIS
+            </span>
+          </div>
+          <span class="font-mono-tech text-[10px] font-bold tracking-wide text-[#10b981] uppercase">
+            ▲ +14.8% PROFIT MOMENTUM
+          </span>
+        </div>
+
+        <!-- Dark Candlestick Chart Box -->
+        <div class="bg-[#070b14] border border-[#151e30] rounded-[12px] px-4 py-3.5 h-[76px] flex items-end justify-between relative overflow-hidden">
+          <!-- Candle 1: Red -->
+          <div class="flex flex-col items-center justify-center h-full candle-bar" style="animation-delay: 0s;">
+            <div class="w-[1.5px] h-2 bg-[#ef4444]"></div>
+            <div class="w-[8px] h-7 bg-[#ef4444] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-2 bg-[#ef4444]"></div>
+          </div>
+
+          <!-- Candle 2: Green -->
+          <div class="flex flex-col items-center justify-center h-full candle-bar" style="animation-delay: 0.3s;">
+            <div class="w-[1.5px] h-2.5 bg-[#10b981]"></div>
+            <div class="w-[8px] h-9 bg-[#10b981] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-2 bg-[#10b981]"></div>
+          </div>
+
+          <!-- Candle 3: Green -->
+          <div class="flex flex-col items-center justify-end h-full pb-0.5 candle-bar" style="animation-delay: 0.6s;">
+            <div class="w-[1.5px] h-2 bg-[#10b981]"></div>
+            <div class="w-[8px] h-6 bg-[#10b981] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-1.5 bg-[#10b981]"></div>
+          </div>
+
+          <!-- Candle 4: Red -->
+          <div class="flex flex-col items-center justify-center h-full candle-bar" style="animation-delay: 0.9s;">
+            <div class="w-[1.5px] h-2 bg-[#ef4444]"></div>
+            <div class="w-[8px] h-7 bg-[#ef4444] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-2 bg-[#ef4444]"></div>
+          </div>
+
+          <!-- Candle 5: Green -->
+          <div class="flex flex-col items-center justify-center h-full candle-bar" style="animation-delay: 1.2s;">
+            <div class="w-[1.5px] h-2.5 bg-[#10b981]"></div>
+            <div class="w-[8px] h-9 bg-[#10b981] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-2 bg-[#10b981]"></div>
+          </div>
+
+          <!-- Candle 6: Tall Green Breakout -->
+          <div class="flex flex-col items-center justify-start h-full pt-0.5 candle-bar" style="animation-delay: 1.5s;">
+            <div class="w-[1.5px] h-2 bg-[#10b981]"></div>
+            <div class="w-[8px] h-11 bg-[#10b981] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-2 bg-[#10b981]"></div>
+          </div>
+
+          <!-- Candle 7: Short Red -->
+          <div class="flex flex-col items-center justify-end h-full pb-1 candle-bar" style="animation-delay: 1.8s;">
+            <div class="w-[1.5px] h-2 bg-[#ef4444]"></div>
+            <div class="w-[8px] h-5 bg-[#ef4444] rounded-[1px]"></div>
+            <div class="w-[1.5px] h-1.5 bg-[#ef4444]"></div>
+          </div>
+
+          <!-- Candle 8: Small Green Tick on far right -->
+          <div class="flex flex-col items-center justify-end h-full candle-bar" style="animation-delay: 2.1s;">
+            <div class="w-[2.5px] h-3.5 bg-[#10b981] rounded-[1px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. THREE STRATEGY & FEATURE CARDS STACK (From Screenshot 2) -->
+      <div class="px-5 sm:px-6 pb-6 space-y-3">
+
+        <!-- Card 1: Nifty & BankNifty Strategy -->
+        <a href="https://t.me/+HbDOLfVncM5mY2Jl" target="_blank" rel="noopener noreferrer"
+           class="feature-row-card p-3.5 flex items-center justify-between group cursor-pointer block">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-11 h-11 rounded-[11px] bg-[#1e1b18] border border-[#2e2820] flex items-center justify-center flex-shrink-0">
+              <!-- Yellow Pie Chart Icon -->
+              <svg class="w-5 h-5 text-[#fbbf24]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 2v9h9a9 9 0 0 0-9-9zm2 0a9 9 0 0 1 9 9h-9V2z" opacity="0.9"/>
+                <path d="M11 4.06V13h8.94A9.002 9.002 0 0 1 11 21a9 9 0 0 1 0-16.94z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[14.5px] font-bold text-white leading-snug group-hover:text-[#fbbf24] transition-colors">
+                Nifty &amp; BankNifty Strategy
+              </h2>
+              <p class="font-mono-tech text-[10px] font-medium tracking-wider text-[#7c8ba1] uppercase mt-0.5">
+                DAILY ACCURATE BREAKOUT LEVELS
+              </p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#64748b] group-hover:text-white transition-colors flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+
+        <!-- Card 2: Real-Time Trade Signals -->
+        <a href="https://t.me/+HbDOLfVncM5mY2Jl" target="_blank" rel="noopener noreferrer"
+           class="feature-row-card p-3.5 flex items-center justify-between group cursor-pointer block">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-11 h-11 rounded-[11px] bg-[#0b2022] border border-[#133639] flex items-center justify-center flex-shrink-0">
+              <!-- Green Lightning Bolt Icon -->
+              <svg class="w-5 h-5 text-[#10b981]" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[14.5px] font-bold text-white leading-snug group-hover:text-[#10b981] transition-colors">
+                Real-Time Trade Signals
+              </h2>
+              <p class="font-mono-tech text-[10px] font-medium tracking-wider text-[#7c8ba1] uppercase mt-0.5">
+                INSTANT ENTRY &amp; EXIT ALERTS
+              </p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#64748b] group-hover:text-white transition-colors flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+
+        <!-- Card 3: Master Trader Education -->
+        <a href="https://t.me/+HbDOLfVncM5mY2Jl" target="_blank" rel="noopener noreferrer"
+           class="feature-row-card p-3.5 flex items-center justify-between group cursor-pointer block">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-11 h-11 rounded-[11px] bg-[#0c1e2c] border border-[#15344d] flex items-center justify-center flex-shrink-0">
+              <!-- Sky Blue Graduation Cap Icon -->
+              <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[14.5px] font-bold text-white leading-snug group-hover:text-[#38bdf8] transition-colors">
+                Master Trader Education
+              </h2>
+              <p class="font-mono-tech text-[10px] font-medium tracking-wider text-[#7c8ba1] uppercase mt-0.5">
+                PRICE ACTION &amp; RISK MANAGEMENT
+              </p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#64748b] group-hover:text-white transition-colors flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+
+      </div>
+
+      <!-- 6. FOOTER LINKS & DISCLAIMER BAR (From Screenshot 2) -->
+      <footer class="bg-[#070a12] border-t border-[#161e31] px-5 pt-4 pb-4">
+        <!-- Bracketed Navigation Links -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono-tech text-[10.5px] font-semibold text-[#eab308]">
+          <button onclick="openInfoModal('ABOUT')" class="hover:text-[#fde047] transition-colors cursor-pointer">[ABOUT]</button>
+          <button onclick="openInfoModal('TERMS')" class="hover:text-[#fde047] transition-colors cursor-pointer">[TERMS]</button>
+          <button onclick="openInfoModal('DISCLAIMER')" class="hover:text-[#fde047] transition-colors cursor-pointer">[DISCLAIMER]</button>
+          <button onclick="openInfoModal('CONTACT')" class="hover:text-[#fde047] transition-colors cursor-pointer">[CONTACT]</button>
+        </div>
+
+        <!-- Bottom Credits Row -->
+        <div class="flex items-center justify-between font-mono-tech text-[9.5px] tracking-wider text-[#64748b] uppercase mt-3.5">
+          <span>FOR EDUCATIONAL PURPOSES ONLY</span>
+          <span>ADV BY D.A.E.</span>
+        </div>
+      </footer>
+
+    </div>
   </main>
 
+  <!-- CLEAN TERMINAL INFO MODAL (For [ABOUT], [TERMS], [DISCLAIMER], [CONTACT]) -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs px-4">
+    <div class="bg-[#0b101d] border border-[#26324a] rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#161e31] pb-3 mb-3">
+        <span id="modalTitle" class="font-mono-tech text-xs font-bold text-[#fbbf24] tracking-wider uppercase">
+          [DISCLAIMER]
+        </span>
+        <button onclick="closeInfoModal()" class="text-[#94a3b8] hover:text-white font-mono-tech text-xs px-2 py-1 rounded bg-[#131b2e] cursor-pointer">
+          [ESC]
+        </button>
+      </div>
+      <p id="modalBody" class="text-[13px] text-[#cbd5e1] leading-relaxed">
+        All market insights, chart patterns, and breakout levels shared on Trade With Munaaf are strictly for educational and informational purposes only.
+      </p>
+    </div>
+  </div>
+
   <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+    const modalContent = {
+      ABOUT: {
+        title: '[ABOUT // TRADE WITH MUNAAF]',
+        body: 'Trade With Munaaf provides precision market intelligence, technical price action breakdowns, and daily Nifty & BankNifty level analysis for a community of 100K+ active learners.'
+      },
+      TERMS: {
+        title: '[TERMS OF USE]',
+        body: 'By accessing this terminal and joining our community channel, you acknowledge that all shared content represents personal market study and technical analysis.'
+      },
+      DISCLAIMER: {
+        title: '[SEBI & RISK DISCLAIMER]',
+        body: 'FOR EDUCATIONAL PURPOSES ONLY. Stock market and derivatives trading involve substantial financial risk. We do not guarantee profits or provide personalized investment advisory.'
+      },
+      CONTACT: {
+        title: '[CONTACT // SUPPORT]',
+        body: 'For official queries and channel verification, connect directly through our verified Telegram channel button above.'
+      }
+    };
+
+    function openInfoModal(section) {
+      const modal = document.getElementById('infoModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      if (modalContent[section]) {
+        title.textContent = modalContent[section].title;
+        body.textContent = modalContent[section].body;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('infoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('infoModal').addEventListener('click', function (e) {
+      if (e.target === this) closeInfoModal();
+    });
   </script>
 </body>
 </html>
